@@ -1,5 +1,5 @@
-import time
 import sys
+import time
 
 while True:
     print("Test log from example container")
