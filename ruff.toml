@@ -1,0 +1,22 @@
+target-version = "py314"
+line-length = 100
+src = ["devices"]
+# The legacy/ trees target MicroPython/CircuitPython runtimes that predate the
+# syntax pyupgrade would introduce, so they stay out of the modernise gate.
+extend-exclude = [
+  "assets",
+  "site",
+  "**/migrations",
+  "**/legacy",
+  "**/hailo-model-zoo",
+  "**/hailo-clip",
+  "**/*.ipynb",
+  ".venv",
+]
+
+[lint]
+# Modernise first: pyupgrade (UP) and refurb (FURB), plus pyflakes, syntax
+# errors and import order.
+select = ["F", "E9", "I", "UP", "FURB"]
+# str+Enum is kept where the wire names depend on it; StrEnum changes __str__.
+ignore = ["UP042"]

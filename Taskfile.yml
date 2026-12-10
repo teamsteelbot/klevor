@@ -1,0 +1,18 @@
+version: '3'
+
+tasks:
+  default:
+    desc: List available tasks
+    cmd: task --list
+
+  lint:
+    desc: Lint the device Python with ruff
+    cmds:
+      - uvx ruff check devices
+      - uvx ruff format --check devices
+
+  lint:fix:
+    desc: Apply ruff fixes and formatting to the device Python
+    cmds:
+      - uvx ruff check --fix devices
+      - uvx ruff format devices
