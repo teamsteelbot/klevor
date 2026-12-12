@@ -1,0 +1,14 @@
+# Agent ignore rules (curated per language; keeps manifests readable)
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+*.egg-info/
+uv.lock
+poetry.lock
