@@ -33,7 +33,7 @@ func init() {
 	// time.Sleep(5 * time.Second)
 
 	/*
-		// ----- UART Instance -----
+		// UART Instance
 
 		// Initialize the BNO08x UART instance with default settings.
 		uart, err := tinygobno08x.NewUART(
@@ -55,7 +55,7 @@ func init() {
 		UART = uart
 	*/
 
-	// ----- UART-RVC Instance -----
+	// UART-RVC Instance
 
 	// Initialize the BNO08x UART-RVC instance with default settings.
 	uartRVC, err := tinygobno08x.NewUARTRVC(
