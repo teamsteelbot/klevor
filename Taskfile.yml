@@ -16,3 +16,13 @@ tasks:
     cmds:
       - uvx ruff check --fix devices
       - uvx ruff format devices
+
+  scan:
+    desc: Run every vulnerability scan this repository has wired
+    cmds:
+      - task: scan:go
+
+  scan:go:
+    desc: Report known vulnerabilities reachable from called code (Raspberry Pi 5 Go module; the TinyGo pico firmware module is not govulncheck-compatible)
+    cmds:
+      - cd devices/raspberry-pi-5/go && go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
