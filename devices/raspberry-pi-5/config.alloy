@@ -7,7 +7,7 @@ prometheus.remote_write "default" {
 
 // Collect Docker container logs and send to Loki
 loki.source.docker "compose_services" {
-  host = "unix:///var/run/docker.sock"
+  host = "tcp://docker-socket-proxy:2375"
   targets = [
     { name = "log-test" },
   ]
